@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quality-aware retinal screening workspace">
+  <title>Retina / Screening</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">R</span><span>RETINA / SCREENING</span></div>
+    <div class="top-status"><span class="status-dot"></span><span id="healthText">Checking system</span><span class="divider"></span><span>DEMO MODE</span></div>
+  </header>
+  <main class="shell">
+    <section id="loginView" class="login-layout">
+      <div class="welcome"><p class="eyebrow">District telemedicine workspace</p><h1>Make every retinal image count.</h1><p>Quality-aware screening with clear evidence for the clinical team.</p><div class="trust-list"><span>✓ Human review built in</span><span>✓ Pseudonymous by design</span><span>✓ Low-bandwidth ready</span></div></div>
+      <form id="loginForm" class="panel login-panel"><div class="panel-kicker">Secure access</div><h2>Sign in to screening</h2><label>Employee ID<input required value="demo-operator" autocomplete="username"></label><label>Password<input required type="password" value="demo" autocomplete="current-password"></label><label>MFA code <span class="muted">where applicable</span><input placeholder="6-digit code"></label><button class="button primary" type="submit">Sign in with organizational SSO</button><p class="fineprint">Local demonstration mode only. Production requires OAuth 2.0 / OpenID Connect and MFA.</p></form>
+    </section>
+    <section id="appView" hidden>
+      <div class="workspace-head"><div><p class="eyebrow">Operator workspace</p><h1>Today's screening desk</h1></div><button id="newButton" class="button primary">+ New screening</button></div>
+      <nav class="tabs" aria-label="Primary"><button class="tab active" data-view="dashboard">Dashboard</button><button class="tab" data-view="screening">New screening</button><button class="tab" data-view="audit">Audit log</button></nav>
+      <div id="dashboardView" class="view"><div class="stat-grid"><article class="stat"><span>Today's screenings</span><strong id="statToday">0</strong></article><article class="stat warning"><span>Pending reviews</span><strong id="statPending">0</strong></article><article class="stat danger"><span>Referable cases</span><strong id="statReferable">0</strong></article><article class="stat info"><span>Ungradable images</span><strong id="statUngradable">0</strong></article></div><div class="content-grid"><article class="panel queue-panel"><div class="section-head"><div><p class="eyebrow">Current queue</p><h2>Screenings in progress</h2></div><span class="badge green">System online</span></div><div id="queue" class="empty-state"><div class="empty-icon">+</div><h3>Ready for a new screening</h3><p>Start with a pseudonymous patient ID and a fundus image.</p><button class="button primary" id="emptyNew">Start screening</button></div></article><aside class="panel side-panel"><p class="eyebrow">Operations</p><div class="health-row"><span>Network</span><b class="green-text">Online</b></div><div class="health-row"><span>Sync</span><b class="green-text">Synced</b></div><div class="health-row"><span>Average processing</span><b>&lt; 30 sec</b></div><div class="health-row"><span>AI model</span><b>research-demo-0.1</b></div></aside></div></div>
+      <div id="screeningView" class="view" hidden><div class="stepper"><span class="step active">1 <b>Screening details</b></span><span class="line"></span><span class="step">2 <b>Image upload</b></span><span class="line"></span><span class="step">3 <b>Clinical review</b></span></div><div class="content-grid"><article class="panel form-panel"><p class="eyebrow">New case</p><h2>Screening information</h2><form id="screeningForm"><label>Patient pseudonymous ID<input name="patientId" required placeholder="PSEUDO-001" pattern="[A-Za-z0-9_-]+"></label><div class="two-col"><label>Screening location<input name="location" placeholder="District / clinic"></label><label>Eye<select name="eye"><option>Both</option><option>Right</option><option>Left</option></select></label></div><p class="privacy-note">Use pseudonymous IDs only. Do not enter names or unnecessary personal information.</p><label>Fundus image<input id="imageInput" type="file" accept="image/png,image/jpeg,image/tiff" required></label><div id="imagePreview" class="image-preview"><span>Choose an image to begin</span></div><button class="button primary full" type="submit">Evaluate image</button></form></article><aside class="panel result-panel"><p class="eyebrow">AI-assisted assessment</p><div id="processingStatus" class="processing-status">Waiting for image</div><div id="resultContent" hidden><div class="result-hero"><span>AI screening result</span><strong id="resultGrade">--</strong><b id="resultReferable">--</b></div><div class="quality-block"><div><span>Image quality</span><strong id="resultQuality">--</strong></div><div class="quality-bar"><i id="qualityBar"></i></div></div><div id="resultEvidence" class="evidence"></div><p class="disclaimer">AI output is not a diagnosis. Confidence is not clinical certainty. Ophthalmologist review is required.</p><div class="review-actions"><button class="button success" data-decision="AI ACCEPT">Accept AI grade</button><button class="button outline" data-decision="AI MODIFY">Modify grade</button><button class="button danger" data-decision="IMAGE UNGRADABLE">Mark ungradable</button></div></div></aside></div></div>
+      <div id="auditView" class="view" hidden><article class="panel"><p class="eyebrow">Traceability</p><h2>Audit log</h2><div id="auditList" class="audit-list"></div></article></div>
+    </section>
+  </main>
+  <footer>AI-assisted assessment for clinical review <span>•</span> Not a diagnosis</footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

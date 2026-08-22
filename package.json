@@ -1,0 +1,13 @@
+{
+  "name": "retina-ai-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local demo host for the retinal AI-assisted screening workflow",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

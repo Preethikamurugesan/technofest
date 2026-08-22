@@ -1,0 +1,5 @@
+dataset,imagePath,split,label
+APTOS2019,APTOS2019/train/00001.png,train,0
+IDRiD,IDRiD/images/IDRiD_01.jpg,validation,2
+DRIVE,DRIVE/images/01_test.tif,test,
+Messidor-2,Messidor-2/external-test/image_01.jpg,external-test,1
